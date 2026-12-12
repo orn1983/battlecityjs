@@ -267,7 +267,14 @@ PlayerTank.prototype.lockToNearestGrid = function(){
 
 PlayerTank.prototype.maybeFireBullet = function () {
 
-    if (eatKey(this.KEY_FIRE)) {
+    var firePressed = eatKey(this.KEY_FIRE);
+    if (this.type === consts.TANK_PLAYER2) {
+        var periodPressed = eatKey(190);
+        var decimalPressed = eatKey(110);
+        firePressed = firePressed || periodPressed || decimalPressed;
+    }
+
+    if (firePressed) {
         //tank may only fire if no bullets alive
         //or only one bullet alive and canFireTwice is true
         if (this.bulletsAlive === 0 || (this.bulletsAlive === 1 && this.canFireTwice))  {

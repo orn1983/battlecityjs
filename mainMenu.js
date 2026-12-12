@@ -146,7 +146,7 @@ drawHelpMenu : function(ctx) {
     ctx.fillText("^",canvasWidth-123,76);
     ctx.fillText("Movement: <-|->",canvasWidth-110,85);
     ctx.fillText("v",canvasWidth-124,100);
-    ctx.fillText("Fire: CONTROL",canvasWidth-115,123);
+    ctx.fillText("Fire: CONTROL or Period (.)",canvasWidth-115,123);
     ctx.font=smallFont;
     ctx.fillText("(arrow keys)",canvasWidth-153,100);
     ctx.font=regularFont;
