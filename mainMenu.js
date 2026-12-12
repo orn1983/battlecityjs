@@ -89,6 +89,7 @@ drawHelpMenu : function(ctx) {
     ctx.fillText("Movement: A-|-D",110,85);
     ctx.fillText("S",197,100);
     ctx.fillText("Fire: SPACEBAR",110,123);
+    ctx.fillText("Arrow keys in 1-player mode",110,144);
 
     ctx.textAlign="right";
     ctx.font=headerFont;

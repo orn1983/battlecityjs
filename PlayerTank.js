@@ -121,26 +121,30 @@ PlayerTank.prototype.update = function (du) {
 
     if (this._isDeadNow)
         return entityManager.KILL_ME_NOW;
-    
+
+    // In two-player modes the arrows belong to player 2. An assigned
+    // gamepad already supplies this tank's movement keys.
+    var useArrowKeys = g_numPlayers === 1 && !this.gamepad;
+
     if (this.frozen) {
         // Do nothing -- just prevent rest of ifs.
     }
-    else if (keys[this.KEY_UP]) {
+    else if (keys[this.KEY_UP] || (useArrowKeys && keys[38])) {
         this.orientation = consts.DIRECTION_UP;
 		this.lockToNearestGrid();
         this.move(du, this.cx, this.cy - this.moveDistance * du);
     }
-    else if (keys[this.KEY_DOWN]) {
+    else if (keys[this.KEY_DOWN] || (useArrowKeys && keys[40])) {
         this.orientation = consts.DIRECTION_DOWN;
 		this.lockToNearestGrid();
         this.move(du, this.cx, this.cy + this.moveDistance * du);
     }
-    else if (keys[this.KEY_LEFT]) {
+    else if (keys[this.KEY_LEFT] || (useArrowKeys && keys[37])) {
         this.orientation = consts.DIRECTION_LEFT;
 		this.lockToNearestGrid();
         this.move(du, this.cx - this.moveDistance * du, this.cy);
     }
-    else if (keys[this.KEY_RIGHT]) {
+    else if (keys[this.KEY_RIGHT] || (useArrowKeys && keys[39])) {
         this.orientation = consts.DIRECTION_RIGHT;
 		this.lockToNearestGrid();
         this.move(du, this.cx + this.moveDistance * du, this.cy);
